@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Desarrollo Web Entorno Cliente</title>
+    <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+    <link rel="stylesheet" type="text/css" href="./css/index.css" />
+</head>
+
+<body>
+    <header>
+        <img src="./images/logo.png" class="logo">
+        <span class="text-xxl text-white">avanteDent</span>
+    </header>
+    <section>
+        <div id="deployable-container" class="container form-container self-center deploy-container">
+            <div class="top-header deploy-header justify-between align-center flex">
+                <img src="./images/menugrid.svg" class="icon icon-md self-end deploy-icon" />
+                <div class="flex w-full justify-center">
+                    <span class="text-xl">Schedule a new appointment</span>
+                </div>
+            </div>
+            <form id="schedule-form" class="deploy-body none" method="post" action="#">
+                <fieldset>
+                    <legend>Schedule</legend>
+                    <div>
+                        <div>
+                            <label for="schedule-date">Date 📅</label>
+                            <input id="schedule-date" type="date" name="schedule-date" />
+                        </div>
+                        <div>
+                            <label for="schedule-time">Time 🕜</label>
+                            <input id="schedule-time" type="time" name="schedule-time" />
+                        </div>
+                    </div>
+                    <ul class="none list-error">
+                    
+                    </ul>
+                </fieldset>
+                <fieldset>
+                    <legend>Pacient</legend>
+                    <label for="pacient-name">Name</label>
+                    <input id="pacient-name" type="text" name="pacient-name" />
+                    <label for="pacient-surname">Surname</label>
+                    <input id="pacient-surname" type="text" name="pacient-surname" />
+                    <label for="pacient-dni">DNI</label>
+                    <input id="pacient-dni" type="text" name="pacient-dni" />
+                    <label for="pacient-telephone">Phone number</label>
+                    <input id="pacient-telephone" type="text" name="pacient-telephone" />
+                    <label for="pacient-birth">Birth date</label>
+                    <input id="pacient-birth" type="date" name="pacient-birth" />
+                    <ul class="none list-error">
+                    
+                    </ul>
+                </fieldset>
+                <fieldset>
+                    <legend>Observations</legend>
+                    <input id="pacient-observs" type="text" name="pacient-observs" maxlength="60" />
+                    <span class="text-sm" id="pacient-observs-chars">0/60</span>
+                </fieldset>
+                <div>
+                    <input type="button" value="Submit" class="btn btn-submit" name="schedule-form-submit" />
+                    <input type="button" value="Clear" class="btn btn-clear" name="schedule-form-clear" />
+                </div>
+                <input type="hidden" value="" name="schedule-id" />
+            </form>
+            <div class="bottom-header"></div>
+        </div>
+        <table id="schedule-table">
+            <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Name</th>
+                    <th>Surname</th>
+                    <th>DNI</th>
+                    <th>Phone</th>
+                    <th>Birth</th>
+                    <th>Observs</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+    <footer>
+        un pie de página con los datos de contacto de la clínica
+    </footer>
+    <script src="./js/index.js" type="module"></script>
+</body>
+
+</html>
