@@ -186,6 +186,12 @@ function isValidData(input, type) {
 	let isValid = true;
 	switch (type) {
 		case "text":
+			if ((data.length <=0 || data == "")&&input.name!=="pacient-observs") {
+				input.setCustomValidity(`The field ${input.name} not be empty`);
+				addError(listerror, `The field ${input.name} not be empty`);
+				isValid = false;
+				break;
+			}
 			break;
 		case "dni":
 			//TODO: include foreign cases
