@@ -6,7 +6,6 @@ const scheduleRemoveEvent = new Event("scheduleremoved", {
 	cancelable: false,
 });
 
-
 /**
  * Recover the data from the form and save to the array
  * @param {HTMLFormElement} form - Form where recover the data
@@ -96,9 +95,11 @@ export function SaveDataToLocalStorage(data) {
  */
 export function GetDataFromLocalStorage(data) {
 	const dataRecovery = JSON.parse(localStorage.getItem("schedules"));
-	dataRecovery.forEach((schedule) => {
-		data.push(Schedule.toSchedule(schedule));
-	});
+	if (dataRecovery == undefined || dataRecovery == null) data = [];
+	else
+		dataRecovery.forEach((schedule) => {
+			data.push(Schedule.toSchedule(schedule));
+		});
 }
 /**
  * Write the data into the table
@@ -110,7 +111,7 @@ export function SetDataTable(data, table) {
 	//Clear table
 	tableBody.innerHTML = "";
 	//Rewrite the table
-	if (data.length != 0) {
+	if (data.length != 0 && data !== null) {
 		data.forEach((schedule, key, dats) => {
 			//Write a row per schedule
 			const newRow = document.createElement("tr");
