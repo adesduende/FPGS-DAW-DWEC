@@ -38,6 +38,9 @@ html {
 
 body {
     background: var(--body-bg-color);
+    display: grid;
+    min-height: 100dvh;
+    grid-template-rows: auto 1fr auto;
 }
 
 header {
@@ -52,12 +55,35 @@ header {
 footer {
     background-color: var(--table-head-bg-color);
     margin-top: 2em;
-    height: 10em;
+    height: auto;
+    display: flex;
+    flex-flow: column;
+    justify-items: space-between;
+    align-items: center;
+    gap: 1em;
+    padding: 1em;
+    .footer-content{
+        display:grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1em;
+        font-size: small;
+        .footer-section {
+            h3,h4{
+                margin-bottom: 10px;
+            }
+
+        }
+    }
+    .footer-bottom {
+        width: 100%;
+        text-align: left;
+        padding: 0.5em;
+        font-size: 10pt;
+    }
 }
 section {
     display: flex;
     flex-flow: column;
-    min-height: 85vh;
 }
 
 table {
